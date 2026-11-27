@@ -75,6 +75,7 @@ class WaterAccessModel(Model):
         profiles=DEFAULT_PROFILES,
         water_need_litres_per_person_per_day=15,
         rng=None,
+        use_crisis_area_demographics=False,
     ):
         """Store the parameters, load the water network and create the resident groups."""
         # Mesa: This call sets up the Model part, including the list of all agents, the
@@ -109,6 +110,7 @@ class WaterAccessModel(Model):
         # in metres. The model uses these to divide residents into groups and create one
         # result column per profile.
         self.profiles = profiles
+        self.use_crisis_area_demographics = use_crisis_area_demographics
 
         # ---------------------------------------------------------------------------------
         # Agent-level parameters (settable, passed on to the agents)

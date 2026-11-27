@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1700" viewBox="0 0 2600 1700" role="img" aria-labelledby="title desc">
+<title id="title">Water-access ABM: agent and environment interactions</title>
+<desc id="desc">Current model behavior, non-agent environment components, observer municipality, proposed empty repair agent, timestep order and model outputs.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#bbb"/></marker><marker id="arrowStart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#bbb"/></marker></defs>
+<rect width="2600" height="1700" fill="#050505"/>
+<style>.box{fill:#fff;stroke:#aaa;stroke-width:2}.proposed{fill:#fff;stroke:#bbb;stroke-width:2;stroke-dasharray:10 7}.rule{stroke:#aaa;stroke-width:1.5}.arrow{fill:none;stroke:#bbb;stroke-width:2.2;marker-end:url(#arrow)}.double{marker-start:url(#arrowStart)}.label{font:20px Arial,sans-serif;fill:#fff}</style>
+<rect class="box" x="40" y="160" width="390" height="700" rx="0"/>
+<text x="235.0" y="197" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Actions</text>
+<line class="rule" x1="40" y1="211" x2="430" y2="211"/>
+<circle cx="67" cy="239" r="4" fill="#111"/>
+<text x="85" y="246" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Return home at the start of</text>
+<text x="85" y="271" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">each timestep</text>
+<circle cx="67" cy="302" r="4" fill="#111"/>
+<text x="85" y="309" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Calculate water need</text>
+<circle cx="67" cy="340" r="4" fill="#111"/>
+<text x="85" y="347" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Calculate and receive home water</text>
+<circle cx="67" cy="378" r="4" fill="#111"/>
+<text x="85" y="385" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Choose the known public water point</text>
+<text x="85" y="410" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">if unmet need remains</text>
+<circle cx="67" cy="441" r="4" fill="#111"/>
+<text x="85" y="448" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Visit the chosen point if needed</text>
+<circle cx="67" cy="479" r="4" fill="#111"/>
+<text x="85" y="486" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Request unmet water</text>
+<circle cx="67" cy="517" r="4" fill="#111"/>
+<text x="85" y="524" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Collect water in random group order</text>
+<circle cx="67" cy="555" r="4" fill="#111"/>
+<text x="85" y="562" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Forget the point after receiving</text>
+<text x="85" y="587" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">no water</text>
+<circle cx="67" cy="618" r="4" fill="#111"/>
+<text x="85" y="625" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Learn from successful contacts</text>
+<text x="85" y="650" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">once per day</text>
+<circle cx="67" cy="681" r="4" fill="#111"/>
+<text x="85" y="688" font-family="Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#111">(if information sharing is enabled and no point is known)</text>
+<text x="64" y="724" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111">ALL GROUPS CHOOSE BEFORE ANY GROUP COLLECTS</text>
+<rect class="box" x="470" y="100" width="650" height="1120" rx="0"/>
+<text x="795.0" y="137" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Agent: Resident groups</text>
+<line class="rule" x1="470" y1="151" x2="1120" y2="151"/>
+<text x="494" y="186" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#111">State</text>
+<text x="494" y="225" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111">Group characteristics</text>
+<circle cx="500" cy="250" r="4" fill="#111"/>
+<text x="520" y="257" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Home junction and district</text>
+<circle cx="500" cy="288" r="4" fill="#111"/>
+<text x="520" y="295" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Population and resident profile</text>
+<circle cx="500" cy="326" r="4" fill="#111"/>
+<text x="520" y="333" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Walking-distance limit</text>
+<text x="494" y="378" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111">Knowledge and contacts</text>
+<circle cx="500" cy="403" r="4" fill="#111"/>
+<text x="520" y="410" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Reachable public water points</text>
+<circle cx="500" cy="441" r="4" fill="#111"/>
+<text x="520" y="448" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">One known water point</text>
+<circle cx="500" cy="479" r="4" fill="#111"/>
+<text x="520" y="486" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Chosen water point in the current timestep</text>
+<circle cx="500" cy="517" r="4" fill="#111"/>
+<text x="520" y="524" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Fixed social contacts</text>
+<text x="494" y="569" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#111">Water access per timestep</text>
+<circle cx="500" cy="594" r="4" fill="#111"/>
+<text x="520" y="601" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Water need</text>
+<circle cx="500" cy="632" r="4" fill="#111"/>
+<text x="520" y="639" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Home water received</text>
+<circle cx="500" cy="670" r="4" fill="#111"/>
+<text x="520" y="677" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Water collected at a public point</text>
+<circle cx="500" cy="708" r="4" fill="#111"/>
+<text x="520" y="715" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Unmet water need</text>
+<rect class="box" x="1180" y="130" width="540" height="300" rx="0"/>
+<text x="1450.0" y="167" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Interactions</text>
+<line class="rule" x1="1180" y1="181" x2="1720" y2="181"/>
+<circle cx="1210" cy="209" r="4" fill="#111"/>
+<text x="1230" y="216" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Infrastructure determines home-water supply</text>
+<text x="1230" y="242" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">fractions</text>
+<circle cx="1210" cy="273" r="4" fill="#111"/>
+<text x="1230" y="280" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Infrastructure determines public-point flow</text>
+<circle cx="1210" cy="311" r="4" fill="#111"/>
+<text x="1230" y="318" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Repairs update hydraulic supply for the next</text>
+<text x="1230" y="344" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">timestep</text>
+<rect class="box" x="1760" y="80" width="800" height="390" rx="0"/>
+<text x="2160.0" y="117" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Environment: Water infrastructure (not an agent)</text>
+<line class="rule" x1="1760" y1="131" x2="2560" y2="131"/>
+<text x="1784" y="166" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#111">State</text>
+<circle cx="1790" cy="191" r="4" fill="#111"/>
+<text x="1810" y="198" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Pipe network</text>
+<circle cx="1790" cy="229" r="4" fill="#111"/>
+<text x="1810" y="236" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Initially damaged pipes</text>
+<circle cx="1790" cy="267" r="4" fill="#111"/>
+<text x="1810" y="274" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Hydraulic supply fractions</text>
+<circle cx="1790" cy="305" r="4" fill="#111"/>
+<text x="1810" y="312" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Fixed random repair schedule</text>
+<circle cx="1790" cy="343" r="4" fill="#111"/>
+<text x="1810" y="350" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Current public-point flows</text>
+<circle cx="1790" cy="381" r="4" fill="#111"/>
+<text x="1810" y="388" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Damaged pipes and their repair order are randomly set at</text>
+<text x="1810" y="414" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">initialization.</text>
+<rect class="box" x="1180" y="515" width="540" height="330" rx="0"/>
+<text x="1450.0" y="552" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Interactions</text>
+<line class="rule" x1="1180" y1="566" x2="1720" y2="566"/>
+<circle cx="1210" cy="594" r="4" fill="#111"/>
+<text x="1230" y="601" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Groups request their unmet water need</text>
+<circle cx="1210" cy="632" r="4" fill="#111"/>
+<text x="1230" y="639" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Groups collect up to the remaining point supply</text>
+<circle cx="1210" cy="670" r="4" fill="#111"/>
+<text x="1230" y="677" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Remaining supply decreases in random group order</text>
+<rect class="box" x="1760" y="490" width="800" height="380" rx="0"/>
+<text x="2160.0" y="527" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Environment: Public water points (not agents)</text>
+<line class="rule" x1="1760" y1="541" x2="2560" y2="541"/>
+<text x="1784" y="576" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#111">State</text>
+<circle cx="1790" cy="601" r="4" fill="#111"/>
+<text x="1810" y="608" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Point locations</text>
+<circle cx="1790" cy="639" r="4" fill="#111"/>
+<text x="1810" y="646" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Available water in the current timestep</text>
+<circle cx="1790" cy="677" r="4" fill="#111"/>
+<text x="1810" y="684" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Remaining water in the current timestep</text>
+<circle cx="1790" cy="715" r="4" fill="#111"/>
+<text x="1810" y="722" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Requested water per point in the current timestep</text>
+<rect class="box" x="1180" y="900" width="540" height="320" rx="0"/>
+<text x="1450.0" y="937" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Interactions</text>
+<line class="rule" x1="1180" y1="951" x2="1720" y2="951"/>
+<circle cx="1210" cy="979" r="4" fill="#111"/>
+<text x="1230" y="986" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Groups without a known point learn once per day</text>
+<circle cx="1210" cy="1017" r="4" fill="#111"/>
+<text x="1230" y="1024" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Contacts report points where they successfully</text>
+<text x="1230" y="1050" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">collected water</text>
+<circle cx="1210" cy="1081" r="4" fill="#111"/>
+<text x="1230" y="1088" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Groups only learn about points within their</text>
+<text x="1230" y="1114" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">walking-distance limit</text>
+<circle cx="1210" cy="1145" r="4" fill="#111"/>
+<text x="1230" y="1152" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">One valid reported point is selected at random</text>
+<rect class="box" x="1760" y="900" width="800" height="320" rx="0"/>
+<text x="2160.0" y="937" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Environment: Social network (not an agent)</text>
+<line class="rule" x1="1760" y1="951" x2="2560" y2="951"/>
+<text x="1784" y="986" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#111">State</text>
+<circle cx="1790" cy="1011" r="4" fill="#111"/>
+<text x="1810" y="1018" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Fixed contacts between resident groups</text>
+<circle cx="1790" cy="1049" r="4" fill="#111"/>
+<text x="1810" y="1056" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Assumed preferential-attachment network</text>
+<circle cx="1790" cy="1087" r="4" fill="#111"/>
+<text x="1810" y="1094" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Not based on empirical social-network data</text>
+<rect class="box" x="470" y="1240" width="650" height="200" rx="0"/>
+<text x="795.0" y="1277" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Agent: Municipality — observer only</text>
+<line class="rule" x1="470" y1="1291" x2="1120" y2="1291"/>
+<circle cx="500" cy="1319" r="4" fill="#111"/>
+<text x="520" y="1326" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Observes the percentage of groups without a known water point</text>
+<circle cx="500" cy="1357" r="4" fill="#111"/>
+<text x="520" y="1364" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Records the indicator only</text>
+<circle cx="500" cy="1395" r="4" fill="#111"/>
+<text x="520" y="1402" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#111">Does not intervene or change the simulation</text>
+<rect class="proposed" x="1760" y="1260" width="800" height="160" rx="0"/>
+<text x="2160.0" y="1297" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Agent: Repair agent — proposed, not yet implemented</text>
+<line class="rule" x1="1760" y1="1311" x2="2560" y2="1311"/>
+<rect class="box" x="40" y="1460" width="1500" height="230" rx="0"/>
+<text x="790.0" y="1497" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Timestep order:</text>
+<line class="rule" x1="40" y1="1511" x2="1540" y2="1511"/>
+<circle cx="69" cy="1540" r="3.5" fill="#111"/>
+<text x="88" y="1546" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#111">Update point supply → groups choose points → groups collect in random order → groups learn once per day →</text>
+<circle cx="69" cy="1570" r="3.5" fill="#111"/>
+<text x="88" y="1576" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#111">model calculates indicators → Municipality observes → scheduled repairs occur → repaired pipes affect</text>
+<circle cx="69" cy="1600" r="3.5" fill="#111"/>
+<text x="88" y="1606" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#111">water access in the next timestep.</text>
+<rect class="box" x="1580" y="1460" width="980" height="230" rx="0"/>
+<text x="2070.0" y="1497" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#111">Model outputs</text>
+<line class="rule" x1="1580" y1="1511" x2="2560" y2="1511"/>
+<circle cx="1609" cy="1540" r="3.5" fill="#111"/>
+<text x="1628" y="1546" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#111">Water need met (%) — elderly residents</text>
+<circle cx="1609" cy="1570" r="3.5" fill="#111"/>
+<text x="1628" y="1576" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#111">Water need met (%) — other residents</text>
+<circle cx="1609" cy="1600" r="3.5" fill="#111"/>
+<text x="1628" y="1606" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#111">Water need met (%) — total population</text>
+<circle cx="1609" cy="1630" r="3.5" fill="#111"/>
+<text x="1628" y="1636" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#111">Groups without a known point (%)</text>
+<circle cx="1609" cy="1660" r="3.5" fill="#111"/>
+<text x="1628" y="1666" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#111">Number of broken pipes</text>
+<path class="arrow" d="M430 320 H455 V186 H470"/>
+<path class="arrow" d="M1760 240 H1720"/>
+<path class="arrow" d="M1180 240 H1120"/>
+<path class="arrow" d="M2160 470 V490"/>
+<path class="arrow" d="M795 1220 V1240"/>
+<path class="arrow double" d="M1120 660 H1180"/>
+<path class="arrow double" d="M1720 660 H1760"/>
+<path class="arrow double" d="M1120 1040 H1180"/>
+<path class="arrow double" d="M1720 1040 H1760"/>
+<text x="2100" y="1237" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">PROPOSED EXTENSION — NO CONNECTION TO CURRENT MODEL</text>
+</svg>

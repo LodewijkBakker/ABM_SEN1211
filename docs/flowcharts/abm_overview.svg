@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1860" viewBox="0 0 900 1860" role="img" aria-labelledby="title desc">
+  <title id="title">Agent-Based Model flowchart</title>
+  <desc id="desc">Vertical flowchart of initialization, resident water collection, information exchange, scheduled repairs, data collection, and the simulation loop.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #000; text-anchor: middle; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #000; text-anchor: middle; }
+      .node { fill: #fff; stroke: #000; stroke-width: 2; }
+      .text { font: 16px Arial, sans-serif; fill: #000; text-anchor: middle; dominant-baseline: middle; }
+      .small { font: 14px Arial, sans-serif; fill: #000; text-anchor: middle; dominant-baseline: middle; }
+      .branch { font: 700 14px Arial, sans-serif; fill: #000; text-anchor: middle; }
+      .line { fill: none; stroke: #000; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="900" height="1860" fill="#fff"/>
+  <text class="title" x="450" y="38">Current Water-Access ABM</text>
+  <text class="subtitle" x="450" y="66">Initialization, resident behaviour, scheduled recovery, and stopping condition</text>
+
+  <!-- Start and initialization -->
+  <ellipse class="node" cx="450" cy="110" rx="115" ry="30"/>
+  <text class="text" x="450" y="110">Start simulation</text>
+
+  <rect class="node" x="250" y="165" width="400" height="52" rx="7"/>
+  <text class="text" x="450" y="191">Validate parameters</text>
+
+  <rect class="node" x="250" y="245" width="400" height="62" rx="7"/>
+  <text class="text" x="450" y="266">Load Turin network and resident data</text>
+  <text class="small" x="450" y="288">Create infrastructure object</text>
+
+  <rect class="node" x="250" y="335" width="400" height="62" rx="7"/>
+  <text class="text" x="450" y="356">Randomly damage pipes</text>
+  <text class="small" x="450" y="378">Store sample as the fixed repair order</text>
+
+  <rect class="node" x="250" y="425" width="400" height="62" rx="7"/>
+  <text class="text" x="450" y="446">Place public water points</text>
+  <text class="small" x="450" y="468">Run initial hydraulic calculation</text>
+
+  <rect class="node" x="250" y="515" width="400" height="72" rx="7"/>
+  <text class="text" x="450" y="536">Create resident-group agents</text>
+  <text class="small" x="450" y="558">Assign profile, walking range, and nearest point</text>
+  <text class="small" x="450" y="578">Create social contacts and Municipality</text>
+
+  <rect class="node" x="250" y="615" width="400" height="52" rx="7"/>
+  <text class="text" x="450" y="641">Collect initial state</text>
+
+  <!-- Main timestep -->
+  <ellipse class="node" cx="450" cy="720" rx="135" ry="30"/>
+  <text class="text" x="450" y="720">Begin timestep</text>
+
+  <rect class="node" x="250" y="775" width="400" height="62" rx="7"/>
+  <text class="text" x="450" y="796">Update elapsed time</text>
+  <text class="small" x="450" y="818">Reset water-point stocks and requests</text>
+
+  <rect class="node" x="250" y="865" width="400" height="72" rx="7"/>
+  <text class="text" x="450" y="886">All groups calculate water need</text>
+  <text class="small" x="450" y="908">Use home supply; choose known point if needed</text>
+  <text class="small" x="450" y="928">Groups then collect in random order</text>
+
+  <!-- Sharing decision -->
+  <polygon class="node" points="450,970 620,1040 450,1110 280,1040"/>
+  <text class="text" x="450" y="1028">Sharing enabled and</text>
+  <text class="text" x="450" y="1051">a full day reached?</text>
+
+  <rect class="node" x="55" y="1010" width="180" height="60" rx="7"/>
+  <text class="small" x="145" y="1030">Skip information</text>
+  <text class="small" x="145" y="1052">exchange</text>
+
+  <rect class="node" x="665" y="1010" width="180" height="60" rx="7"/>
+  <text class="small" x="755" y="1030">Eligible groups learn</text>
+  <text class="small" x="755" y="1052">from contacts</text>
+
+  <rect class="node" x="250" y="1150" width="400" height="72" rx="7"/>
+  <text class="text" x="450" y="1171">Calculate accessibility outcomes</text>
+  <text class="small" x="450" y="1193">Municipality observes groups without a point</text>
+  <text class="small" x="450" y="1213">No municipal action is taken</text>
+
+  <!-- Repair decision -->
+  <polygon class="node" points="450,1260 610,1325 450,1390 290,1325"/>
+  <text class="text" x="450" y="1313">Are scheduled</text>
+  <text class="text" x="450" y="1336">repairs due?</text>
+
+  <rect class="node" x="55" y="1295" width="180" height="60" rx="7"/>
+  <text class="small" x="145" y="1315">Keep current</text>
+  <text class="small" x="145" y="1337">hydraulic state</text>
+
+  <rect class="node" x="665" y="1285" width="180" height="80" rx="7"/>
+  <text class="small" x="755" y="1305">Repair next pipes in</text>
+  <text class="small" x="755" y="1327">preset random order</text>
+  <text class="small" x="755" y="1349">Recalculate hydraulics</text>
+
+  <rect class="node" x="250" y="1430" width="400" height="62" rx="7"/>
+  <text class="text" x="450" y="1451">Update broken-pipe count</text>
+  <text class="small" x="450" y="1473">Collect timestep data</text>
+
+  <!-- Stop decision -->
+  <polygon class="node" points="450,1530 610,1595 450,1660 290,1595"/>
+  <text class="text" x="450" y="1583">Required number of</text>
+  <text class="text" x="450" y="1606">steps reached?</text>
+
+  <ellipse class="node" cx="450" cy="1765" rx="125" ry="32"/>
+  <text class="text" x="450" y="1765">End simulation</text>
+
+  <!-- Vertical arrows -->
+  <path class="line" d="M450 140 L450 165"/>
+  <path class="line" d="M450 217 L450 245"/>
+  <path class="line" d="M450 307 L450 335"/>
+  <path class="line" d="M450 397 L450 425"/>
+  <path class="line" d="M450 487 L450 515"/>
+  <path class="line" d="M450 587 L450 615"/>
+  <path class="line" d="M450 667 L450 690"/>
+  <path class="line" d="M450 750 L450 775"/>
+  <path class="line" d="M450 837 L450 865"/>
+  <path class="line" d="M450 937 L450 970"/>
+
+  <!-- Sharing branches -->
+  <path class="line" d="M280 1040 L235 1040"/>
+  <text class="branch" x="258" y="1028">No</text>
+  <path class="line" d="M620 1040 L665 1040"/>
+  <text class="branch" x="642" y="1028">Yes</text>
+  <path class="line" d="M145 1070 L145 1125 L450 1125 L450 1150"/>
+  <path class="line" d="M755 1070 L755 1125 L450 1125 L450 1150"/>
+  <path class="line" d="M450 1222 L450 1260"/>
+
+  <!-- Repair branches -->
+  <path class="line" d="M290 1325 L235 1325"/>
+  <text class="branch" x="263" y="1313">No</text>
+  <path class="line" d="M610 1325 L665 1325"/>
+  <text class="branch" x="638" y="1313">Yes</text>
+  <path class="line" d="M145 1355 L145 1410 L450 1410 L450 1430"/>
+  <path class="line" d="M755 1365 L755 1410 L450 1410 L450 1430"/>
+  <path class="line" d="M450 1492 L450 1530"/>
+
+  <!-- Stop and loop branches -->
+  <path class="line" d="M450 1660 L450 1733"/>
+  <text class="branch" x="474" y="1695">Yes</text>
+  <path class="line" d="M290 1595 L25 1595 L25 720 L315 720"/>
+  <text class="branch" x="263" y="1583">No</text>
+</svg>

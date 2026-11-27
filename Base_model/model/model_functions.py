@@ -23,6 +23,7 @@ with "Mesa:".
 
 import networkx as nx  # NetworkX creates the social network.
 
+from engine.network_data import read_elderly_fractions
 from mesa.datacollection import DataCollector  # Mesa: DataCollector records results in tables.
 
 from model.agents import ResidentGroup  # ResidentGroup is the agent defined in agents.py.
@@ -52,9 +53,12 @@ def check_parameters(model):
     for parameter_name, value in (
         ("share_information", model.share_information),
         ("collect_group_data", model.collect_group_data),
+        ("use_crisis_area_demographics", model.use_crisis_area_demographics),
     ):
         if not isinstance(value, bool):
             raise ValueError(f"{parameter_name} must be True or False.")
+    if model.use_crisis_area_demographics and set(model.profiles) != {"elderly", "other"}:
+        raise ValueError("Crisis-area demographics require elderly and other profiles.")
     # Profile fractions must add up to 1 so that every resident belongs to a profile.
     total_fraction = 0
     for profile_name in model.profiles:
@@ -83,13 +87,22 @@ def create_groups(model):
 
     last_profile_name = list(model.profiles)[-1]
     junction_data = model.infrastructure.resident_data
+    elderly_fractions = None
+    if model.use_crisis_area_demographics:
+        elderly_fractions = read_elderly_fractions(junction_data["junction"])
     for junction, residents, district in zip(
         junction_data["junction"], junction_data["population"], junction_data["district"]
     ):
         remaining_residents = residents
+        if elderly_fractions is not None:
+            elderly_residents = round(residents * elderly_fractions[junction])
         for profile_name in model.profiles:
             settings = model.profiles[profile_name]
-            if profile_name == last_profile_name:
+            if elderly_fractions is not None:
+                profile_residents = (
+                    elderly_residents if profile_name == "elderly" else residents - elderly_residents
+                )
+            elif profile_name == last_profile_name:
                 profile_residents = remaining_residents
             else:
                 profile_residents = min(

@@ -69,6 +69,15 @@ there.
 | `networks/` | `turin_2x2/`, `turin_4x4/`, `turin_6x6/`, `turin_full/` | One folder per map: `water.inp` (the pipes), `resident_units.csv` (the residents per junction), `districts.csv` and `info.json` (the map size and data sources). See [Map sizes](#map-sizes). | None | The input data of the model. |
 | `tests/` | `test_model.py` | Checks of what the model should do. | `model/model.py` | To run the model and show that it still works after you change it. |
 
+Pass `use_crisis_area_demographics=True` to `WaterAccessModel` with the
+`elderly` and `other` profiles to use the supplied district mapping and
+registered population counts in `networks/district_to_crisis_area.csv` and
+`networks/crisis_area_demographics.csv`. The model looks up each home's district
+on the full-city map using its junction ID, including for cropped maps. It
+multiplies the existing junction population by the crisis area's 65+ fraction
+and rounds to a whole resident. Walking distances use the profile settings.
+The default uses the fractions specified in `profiles`.
+
 ### The hydraulic simulation runs in the background
 
 The hydraulic simulation is already built for you. It uses WNTR, a Python package for

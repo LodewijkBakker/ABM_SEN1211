@@ -52,6 +52,27 @@ def read_resident_data(network_folder):
     return pd.read_csv(network_folder / "resident_units.csv")
 
 
+def read_elderly_fractions(resident_junctions):
+    """Return 65+ fractions by junction using the full-city district IDs."""
+    networks = Path(__file__).resolve().parents[1] / "networks"
+    mapping = pd.read_csv(networks / "district_to_crisis_area.csv")
+    demographics = pd.read_csv(networks / "crisis_area_demographics.csv")
+    elderly = demographics["residents_65_plus"]
+    total = demographics["registered_residents"]
+    if not ((total > 0) & (elderly >= 0) & (elderly <= total)).all():
+        raise ValueError("Invalid crisis-area population counts.")
+    demographics["elderly_fraction"] = elderly / total
+    fractions = mapping.merge(demographics, on="crisis_area", how="left", validate="many_to_one")
+    fractions = fractions.set_index("district", verify_integrity=True)["elderly_fraction"]
+    # Cropped maps use their own district IDs but retain the full-city junction IDs.
+    city_districts = pd.read_csv(networks / "turin_full" / "districts.csv")
+    by_junction = city_districts.set_index("junction", verify_integrity=True)["district"].map(fractions)
+    missing = set(resident_junctions) - set(by_junction.dropna().index)
+    if missing:
+        raise ValueError(f"Missing crisis-area demographics at junctions: {', '.join(sorted(missing))}")
+    return by_junction.to_dict()
+
+
 def read_water_network(network_folder):
     """Return the water network from water.inp as a WNTR model."""
     with warnings.catch_warnings():  # The two filters below apply only inside this block.

@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="current-and-repair-agent" name="Current model and proposed repair agent">
+    <mxGraphModel dx="2395" dy="1531" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1600" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;align=center;verticalAlign=middle;fontSize=16;" value="&lt;div&gt;&lt;span style='font-size:24px;display:block;text-align:center'&gt;&lt;b&gt;Water-access ABM: current interactions and proposed repair agent&lt;/b&gt;&lt;/span&gt;&lt;br&gt;Solid blue/green = currently implemented &amp;nbsp; | &amp;nbsp; dashed orange = implementation required&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="2320" x="40" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="current_header" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;align=center;verticalAlign=middle;fontSize=19;" value="&lt;div&gt;&lt;b&gt;CURRENTLY IMPLEMENTED&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="45" width="1450" x="40" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="proposed_header" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;dashed=1;align=center;verticalAlign=middle;fontSize=19;" value="&lt;div&gt;&lt;b&gt;PROPOSED REPAIR-AGENT EXTENSION&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="45" width="830" x="1530" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="resident" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;align=left;verticalAlign=top;spacing=14;fontSize=16;" value="&lt;div&gt;&lt;span style='font-size:21px;display:block;text-align:center'&gt;&lt;b&gt;Agent: Resident groups&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;b&gt;Group characteristics&lt;/b&gt;&lt;br&gt;• Home junction and district&lt;br&gt;• Population and resident profile&lt;br&gt;• Walking-distance limit&lt;br&gt;&lt;b&gt;Knowledge and contacts&lt;/b&gt;&lt;br&gt;• Reachable public water points&lt;br&gt;• Initially knows the nearest reachable point&lt;br&gt;• One known point and chosen point&lt;br&gt;• Fixed social contacts&lt;br&gt;&lt;b&gt;Water access per timestep&lt;/b&gt;&lt;br&gt;• Water need&lt;br&gt;• Water received at home&lt;br&gt;• Water collected at a public point&lt;br&gt;• Unmet water need&lt;/div&gt;" vertex="1">
+          <mxGeometry height="590" width="500" x="340" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="actions" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;align=center;verticalAlign=top;spacing=12;fontSize=15;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Actions&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;Return home; calculate need&lt;br&gt;Receive home water&lt;br&gt;Visit known point if needed&lt;br&gt;Collect in random order&lt;br&gt;Forget after an empty visit&lt;br&gt;Learn from contacts daily&lt;br&gt;(if enabled; no known point)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="360" width="260" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="infra" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;align=left;verticalAlign=top;spacing=14;fontSize=16;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Environment: Water infrastructure&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;b&gt;State&lt;/b&gt;&lt;br&gt;• Pipe network and damaged pipes&lt;br&gt;• Hydraulic supply fractions&lt;br&gt;• Random scheduled repair order&lt;/div&gt;" vertex="1">
+          <mxGeometry height="230" width="370" x="1120" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="points" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;align=left;verticalAlign=top;spacing=14;fontSize=16;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Environment: Public water points&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;b&gt;State&lt;/b&gt;&lt;br&gt;• Point locations and flow&lt;br&gt;• Available and remaining water&lt;br&gt;• Total water requests&lt;br&gt;• Unused water does not carry over to the next timestep&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="370" x="1120" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="social" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;align=left;verticalAlign=top;spacing=14;fontSize=16;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Environment: Social network&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;b&gt;State&lt;/b&gt;&lt;br&gt;• Fixed contacts between groups&lt;br&gt;• Assumed preferential-attachment links&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="370" x="1120" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="municipality" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;align=center;verticalAlign=top;spacing=12;fontSize=15;" value="&lt;div&gt;&lt;span style='font-size:18px;display:block;text-align:center'&gt;&lt;b&gt;Agent: Municipality — observer only&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;Observes groups without a known point (%)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="500" x="240" y="1170" as="geometry" />
+        </mxCell>
+        <mxCell id="i_municipality" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.5;align=center;verticalAlign=top;spacing=10;fontSize=14;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Interactions&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;The model provides the groups-without-a-known-point indicator.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="230" x="490" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="strategy" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;dashed=1;align=left;verticalAlign=top;spacing=14;fontSize=15;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Repair-strategy parameter&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;&lt;b&gt;random&lt;/b&gt; — random order (baseline)&lt;br&gt;&lt;b&gt;elderly_priority&lt;/b&gt; — nearest to elderly groups first&lt;br&gt;&lt;b&gt;population_priority&lt;/b&gt; — nearest to all resident groups first&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="830" x="1530" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="repair" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;dashed=1;dashPattern=8 6;align=left;verticalAlign=top;spacing=14;fontSize=15;" value="&lt;div&gt;&lt;span style='font-size:21px;display:block;text-align:center'&gt;&lt;b&gt;2. Repair agent: rank damaged pipes&lt;/b&gt;&lt;br&gt;&lt;b&gt;PROPOSED — NOT YET IMPLEMENTED&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;b&gt;State&lt;/b&gt;&lt;br&gt;• Selected strategy&lt;br&gt;• Priority score per broken pipe&lt;br&gt;• Ranked repair queue&lt;br&gt;&lt;b&gt;Decision logic&lt;/b&gt;&lt;br&gt;1. Select target groups for the strategy&lt;br&gt;2. Calculate pipe-to-group proximity&lt;br&gt;3. Rank pipes; resolve ties reproducibly&lt;/div&gt;" vertex="1">
+          <mxGeometry height="315" width="830" x="1530" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="inputs" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;dashed=1;align=left;verticalAlign=top;spacing=14;fontSize=15;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Interactions: inputs to repair agent&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;&lt;b&gt;Resident groups provide:&lt;/b&gt; home junction, profile and population&lt;br&gt;&lt;b&gt;Infrastructure provides:&lt;/b&gt; broken pipes and pipe endpoints/coordinates&lt;br&gt;&lt;b&gt;Model provides:&lt;/b&gt; elapsed time, recovery duration and random generator&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="830" x="1530" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="execution" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;dashed=1;align=left;verticalAlign=top;spacing=14;fontSize=15;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Interactions: repair execution&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;• Model timing determines how many repairs are due&lt;br&gt;• Repair agent sends the next pipe(s) to the infrastructure&lt;br&gt;• Infrastructure removes repaired pipes and recalculates hydraulics&lt;br&gt;• Updated supply is used by residents in the next timestep&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="830" x="1530" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="i_home" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.5;align=center;verticalAlign=top;spacing=10;fontSize=14;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Interactions&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;Infrastructure provides the home-junction supply fraction.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="230" x="870" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="i_points" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.5;align=center;verticalAlign=top;spacing=10;fontSize=14;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Interactions&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;Groups request unmet need and collect up to the remaining point supply.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="230" x="870" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="i_social" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.5;align=center;verticalAlign=top;spacing=10;fontSize=14;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Interactions&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;Groups without a known point learn about reachable points used successfully by contacts.&lt;br&gt;Contacts report points used successfully in the previous timestep&lt;/div&gt;" vertex="1">
+          <mxGeometry height="195" width="230" x="870" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="implementation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;dashed=1;align=left;verticalAlign=top;spacing=14;fontSize=15;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Implementation constraint&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;Replace the existing background schedule; do not run both repair systems. Refactor schedule ownership or disable it before the agent calls &lt;i&gt;repair_pipe()&lt;/i&gt;.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="830" x="1530" y="1260" as="geometry" />
+        </mxCell>
+        <mxCell id="e_infra_res" edge="1" parent="1" source="infra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.35;entryX=1;entryY=0.5;" target="i_home" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_home_res" edge="1" parent="1" source="i_home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.2;" target="resident" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_res_points" edge="1" parent="1" source="resident" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=1;exitY=0.58;entryX=0;entryY=0.5;" target="i_points" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_points_env" edge="1" parent="1" source="i_points" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="points" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_social_res" edge="1" parent="1" source="social" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="i_social" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_social_interaction_res" edge="1" parent="1" source="i_social" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.35;entryX=1;entryY=0.92;" target="resident" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="865" />
+              <mxPoint x="850" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_infra_points" edge="1" parent="1" source="infra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.65;exitY=1;entryX=0.5;entryY=0;" target="i_flow" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_strategy_repair" edge="1" parent="1" source="strategy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="inputs" value="Selected strategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_res_repair" edge="1" parent="1" source="resident" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.85;exitY=0;entryX=0;entryY=0.3;" target="inputs" value="Home junction, profile, population">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="185" />
+              <mxPoint x="1510" y="185" />
+              <mxPoint x="1510" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_infra_repair" edge="1" parent="1" source="infra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.75;entryX=0;entryY=0.65;" target="inputs" value="Broken pipes and locations">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1518" y="380" />
+              <mxPoint x="1518" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_repair_infra" edge="1" parent="1" source="execution" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.45;entryX=1;entryY=0.78;" target="infra" value="Repair selected pipe(s)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1502" y="1105" />
+              <mxPoint x="1502" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_inputs_repair" edge="1" parent="1" source="inputs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="repair" value="All required inputs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_repair_execution" edge="1" parent="1" source="repair" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="execution" value="Ranked queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i_flow" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.5;align=center;verticalAlign=top;spacing=10;fontSize=14;" value="&lt;div&gt;&lt;span style='font-size:20px;display:block;text-align:center'&gt;&lt;b&gt;Interactions&lt;/b&gt;&lt;/span&gt;&lt;hr&gt;&lt;br&gt;Infrastructure determines public-point flow.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="250" x="1180" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="e_actions_resident" edge="1" parent="1" source="actions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="resident" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_res_municipality" edge="1" parent="1" source="resident" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.62;exitY=1;entryX=0;entryY=0.35;" target="i_municipality" value="">
+          <mxGeometry relative="1" x="-0.5033" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="910" />
+              <mxPoint x="320" y="910" />
+              <mxPoint x="320" y="863.5" />
+              <mxPoint x="490" y="863.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_i_municipality" edge="1" parent="1" source="i_municipality" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.62;entryY=0;" target="municipality" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="945" />
+              <mxPoint x="650" y="945" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_flow_points" edge="1" parent="1" source="i_flow" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.65;entryY=0;" target="points" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
