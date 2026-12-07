@@ -28,7 +28,7 @@ def choose_broken_pipes(water_network, broken_pipe_fraction, random_generator):
     # round(616.0) = 616 broken pipes. The random sample also sets the repair order.
     # It uses the model's random-number generator, so the same seed breaks the same pipes.
     broken_count = round(len(breakable_pipes) * broken_pipe_fraction)
-    return random_generator.sample(breakable_pipes, broken_count)
+    return random_generator.sample(breakable_pipes, broken_count) ## actually confirm the RNG here, why does mesa automatically mean no seed here?
 
 
 def count_scheduled_repairs(broken_count, elapsed_days, recovery_days):

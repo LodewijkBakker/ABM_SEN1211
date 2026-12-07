@@ -26,7 +26,9 @@ import networkx as nx  # NetworkX creates the social network.
 from engine.network_data import read_elderly_fractions
 from mesa.datacollection import DataCollector  # Mesa: DataCollector records results in tables.
 
-from model.agents import ResidentGroup  # ResidentGroup is the agent defined in agents.py.
+from model.agents import ResidentGroup, Plumber  # ResidentGroup is the agent defined in agents.py.
+
+import math
 
 
 def check_parameters(model):
@@ -81,9 +83,7 @@ def create_groups(model):
         walking_distance_m = model.profiles[profile_name]["walking_distance_m"]
         longest_walking_distance_m = max(longest_walking_distance_m, walking_distance_m)
     # The infrastructure lists points within this distance of each junction.
-    distances_by_junction = model.infrastructure.distances_to_water_points(
-        longest_walking_distance_m
-    )
+    distances_by_junction = model.infrastructure.distances_to_water_points(longest_walking_distance_m)
 
     last_profile_name = list(model.profiles)[-1]
     junction_data = model.infrastructure.resident_data
@@ -237,3 +237,22 @@ def open_water_point(model, junction_name):
         distance_m = model.infrastructure.distance_m(group.home_junction, junction_name)
         if distance_m <= group.walking_distance_m:
             group.reachable_point_distances_m[junction_name] = distance_m
+
+
+def create_plumbers(model, random_generator, n_plumbers, repair_type, repair_speed):
+    # # inspiration # #
+    # for pipe_name in water_network.pipe_name_list:
+    #     if not pipe_name.startswith("SUPPLY"):
+    #         breakable_pipes.append(pipe_name)
+    #
+    # # For example, breaking 0.4 of the 1,540 breakable pipes on turin_2x2 gives
+    # # round(616.0) = 616 broken pipes. The random sample also sets the repair order.
+    # # It uses the model's random-number generator, so the same seed breaks the same pipes.
+    # broken_count = round(len(breakable_pipes) * broken_pipe_fraction)
+    # return random_generator.sample(breakable_pipes, broken_count)
+
+    for i in range(0, n_plumbers):
+        junction = random_generator.choice(
+            model.infrastructure.water_network.junction_name_list)  # however there can be duplicates now
+        distances_by_junction = model.infrastructure.distances_to_junction_points(junction)
+        Plumber(model=model, home_junction=junction, repair_type=repair_type, repair_speed=repair_speed, distances_to_junctions=distances_by_junction)

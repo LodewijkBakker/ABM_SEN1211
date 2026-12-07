@@ -33,7 +33,7 @@ from mesa.discrete_space import Network  # Mesa: A Network space has one cell pe
 # the engine folder. You are not expected to change these files.
 from engine.infrastructure import Infrastructure
 from model import model_functions  # The set-up steps and calculations are in this file.
-from model.agents import Municipality, ResidentGroup  # The agents are defined in agents.py.
+from model.agents import Municipality, ResidentGroup, Plumber  # The agents are defined in agents.py.
 
 # =========================================================================================
 # The resident profiles
@@ -76,6 +76,9 @@ class WaterAccessModel(Model):
         water_need_litres_per_person_per_day=15,
         rng=None,
         use_crisis_area_demographics=False,
+        repair_type=0,
+        n_plumbers=1,  # could add int validator on this one
+        repair_speed=1,  # amount of plumbing solved in a day, (see what you can do with portions)
     ):
         """Store the parameters, load the water network and create the resident groups."""
         # Mesa: This call sets up the Model part, including the list of all agents, the
@@ -173,7 +176,17 @@ class WaterAccessModel(Model):
         # Mesa: This set contains all municipalities, just as self.groups contains all groups.
         self.municipalities = self.agents_by_type[Municipality]
 
-        # SET-UP 7: The model prepares the water-point and result data.
+        # SET-UP 7: The model creates plumber agents (amount determined by settings)
+        if n_plumbers > 0:
+            model_functions.create_plumbers(self, self.random, n_plumbers, repair_type, repair_speed)
+            # Plumber(model=self, home_junction=0, repair_type=repair_type, repair_speed=repair_speed) # single
+            self.plumbers = self.agents_by_type[Plumber]
+        elif n_plumbers == 0:
+            print("Warning no plumbers")
+        else:
+            raise Exception("invalid number of plumbers")
+
+        # SET-UP 8: The model prepares the water-point and result data.
         # These dictionaries use the junction of each point as the key.
         self.available_water_litres = {}  # This stores the litres each point can supply in a step.
         self.remaining_water_litres = {}  # This tracks the litres left as groups collect water.
@@ -188,7 +201,7 @@ class WaterAccessModel(Model):
         # This is the number of pipes that are still broken.
         self.broken_pipe_count = len(self.infrastructure.broken_pipes)
 
-        # SET-UP 8: The model tells Mesa which values to record.
+        # SET-UP 9: The model tells Mesa which values to record.
         self.datacollector = model_functions.set_up_data_collection(self)
         # Mesa: collect() saves the starting state as one row, before any water is used.
         self.datacollector.collect(self)
@@ -234,16 +247,18 @@ class WaterAccessModel(Model):
         self.groups_without_point_percent = model_functions.calculate_groups_without_point_percent(
             self
         )
+        # 6 plumber repairs broken pipes, infrastructure needs repair_pipe(self, pipe_name): needs to be called
+        self.plumbers.do("repair")
 
-        # 6. The municipality observes the city. Each agent type has its own call here.
+        # 7. The municipality observes the city. Each agent type has its own call here.
         self.municipalities.do("observe_city")  # Mesa: The rule runs once for every municipality.
 
-        # 7. Repairs completed now affect the next step's water supply.
+        # 8. Repairs completed now affect the next step's water supply.
         self.infrastructure.advance_recovery(self.elapsed_days)
         # The len() function counts the items in a list.
         self.broken_pipe_count = len(self.infrastructure.broken_pipes)
 
-        # 8. Mesa: collect() saves one row of results. Water results cover the step that
+        # 9. Mesa: collect() saves one row of results. Water results cover the step that
         # just ended. The broken-pipe count describes the state at the end of that step.
         self.datacollector.collect(self)
         # Mesa: self.steps counts steps so far, including the current step.

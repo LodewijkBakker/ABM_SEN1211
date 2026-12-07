@@ -124,3 +124,7 @@ def observe_city(municipality):
     municipality.observed_groups_without_point_percent = (
         municipality.model.groups_without_point_percent
     )
+
+
+def repair_pipe(plumber, pipe_id):
+    plumber.model.infastructure.repair_pipe(pipe_id)

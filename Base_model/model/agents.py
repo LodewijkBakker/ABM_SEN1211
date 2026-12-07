@@ -37,6 +37,7 @@ from mesa import Agent  # Mesa: Agent represents an agent without a position in 
 from mesa.discrete_space import CellAgent
 
 from model import agent_functions  # The agent rules are defined in this module.
+import math
 
 # =========================================================================================
 # Resident groups and their rules
@@ -127,3 +128,44 @@ class Municipality(Agent):
     def observe_city(self):
         """Record the share of groups without a known water point at the end of the step."""
         agent_functions.observe_city(self)
+
+
+
+# =========================================================================================
+# Plumber agent for now just use it as an agent without mesa position we can make it smarter later.
+# =========================================================================================
+
+
+class Plumber(CellAgent):
+    def __init__(self, model, home_junction, repair_type, repair_speed, distances_to_junctions):
+        super().__init__(model)  # Mesa: This adds the municipality to the model.
+        self.home_junction = home_junction  # This junction supplies the group's homes.
+        #print(self.home_junction)
+        self.repair_type = repair_type  # 0, at random, 1 closest, 2 smart
+        self.repair_speed = repair_speed  # how many junctions they could repair in a time_step.
+        self.repair_rest = 0  # to deal with fractions
+        # model.infrastructure.water_network.junction_name_list
+        self.junctions_by_distance = distances_to_junctions  # something to store distance?
+        #print(self.junctions_by_distance)
+
+    def repair(self):  # how much they repair within a timestep
+        # self.model.broken_pipes
+        # self.broken_pipes.remove(pipe_name)
+
+        self.repair_rest += self.repair_speed
+        for i in range(0, math.floor(self.repair_rest)):
+            print("hi")
+            # get the closest junction by distance that is not broken and repair that
+            for junction in self.junctions_by_distance:
+                if junction in self.model.infrastructure.broken_pipes:
+                    pipe_to_repair = junction
+                    break
+
+            print(self.model)
+            if self.repair_type == 0:
+                agent_functions.repair_pipe(self, pipe_to_repair)
+            elif self.repair_type == 1:
+                agent_functions.repair_pipe(self, pipe_to_repair)
+
+        self.repair_rest = self.repair_rest % 1
+

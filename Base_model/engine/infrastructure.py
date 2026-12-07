@@ -71,12 +71,14 @@ class Infrastructure:
         )
         # This dictionary stores each node's map coordinates in metres.
         self.coordinates = network_data.read_coordinates(self.water_network)
-        # This list stores broken pipes in their scheduled repair order. The model's
-        # random-number generator selects them, so the same seed breaks the same pipes.
-        self.repair_order = damage_and_repair.choose_broken_pipes(
-            self.water_network, broken_pipe_fraction, random_generator
-        )
-        self.broken_pipes = self.repair_order.copy()  # Repairs remove pipes from this list.
+        # # This list stores broken pipes in their scheduled repair order. The model's
+        # # random-number generator selects them, so the same seed breaks the same pipes.
+        # self.repair_order = damage_and_repair.choose_broken_pipes(
+        #     self.water_network, broken_pipe_fraction, random_generator
+        # )
+        self.original_broken_pipes = damage_and_repair.choose_broken_pipes(self.water_network, broken_pipe_fraction,
+                                                                           random_generator)
+        self.broken_pipes = self.original_broken_pipes.copy()  # Repairs remove pipes from this list.
         self.completed_repairs = 0  # The schedule has repaired this many pipes so far.
         # The list stores the junctions with public water points.
         self.water_points = water_points.place_water_points(
@@ -118,17 +120,28 @@ class Infrastructure:
             maximum_distance_m,
         )
 
-    def advance_recovery(self, elapsed_days):
-        """Complete the repairs scheduled up to this day."""
-        if self.recovery_days is None:
-            return
-        completed_repairs = damage_and_repair.count_scheduled_repairs(
-            len(self.repair_order), elapsed_days, self.recovery_days
+    def distances_to_junction_points(self, home_junction):
+        """Return {home junction: {water point: distance in metres}} for points within reach."""
+        # The model calls this method once during set-up and reuses the result.
+        return distances.distances_to_junction_points(
+            self.coordinates,
+            home_junction,
+            self.water_network.junction_name_list,
         )
-        if completed_repairs != self.completed_repairs:  # EPANET runs again only after a repair.
-            self.completed_repairs = completed_repairs
-            self.broken_pipes = self.repair_order[completed_repairs:]
-            self.calculate_water_supply()
+
+    def advance_recovery(self, elapsed_days):
+        """Update repairs, and recalculate supply."""
+        self.calculate_water_supply()
+
+        # if self.recovery_days is None:
+        #     return
+        # completed_repairs = damage_and_repair.count_scheduled_repairs(
+        #     len(self.original_broken_pipes), elapsed_days, self.recovery_days
+        # )
+        # if completed_repairs != self.completed_repairs:  # EPANET runs again only after a repair.
+        #     self.completed_repairs = completed_repairs
+        #     self.broken_pipes = self.original_broken_pipes[completed_repairs:]
+        #     self.calculate_water_supply()
 
     def repair_pipe(self, pipe_name):
         """Repair one broken pipe now and update the water supply.
