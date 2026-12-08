@@ -76,9 +76,9 @@ class WaterAccessModel(Model):
         water_need_litres_per_person_per_day=15,
         rng=None,
         use_crisis_area_demographics=False,
-        repair_type=0,
+        repair_type=1,
         n_plumbers=1,  # could add int validator on this one
-        repair_speed=1,  # amount of plumbing solved in a day, (see what you can do with portions)
+        repair_speed=1,  # amount of plumbing solved in a time step
     ):
         """Store the parameters, load the water network and create the resident groups."""
         # Mesa: This call sets up the Model part, including the list of all agents, the

@@ -142,7 +142,7 @@ class Plumber(CellAgent):
         self.home_junction = home_junction  # This junction supplies the group's homes.
         #print(self.home_junction)
         self.repair_type = repair_type  # 0, at random, 1 closest, 2 smart
-        self.repair_speed = repair_speed  # how many junctions they could repair in a time_step.
+        self.repair_speed = repair_speed  # how many junctions they can repair in a time_step.
         self.repair_rest = 0  # to deal with fractions
         # model.infrastructure.water_network.junction_name_list
         self.junctions_by_distance = distances_to_junctions  # something to store distance?
@@ -154,19 +154,24 @@ class Plumber(CellAgent):
 
         self.repair_rest += self.repair_speed
         for i in range(0, math.floor(self.repair_rest)):
-            print("hi")
             pipe_to_repair = False
-            # get the closest junction by distance that is not broken and repair that
-            for junction in self.junctions_by_distance:
-                if junction in self.model.infrastructure.broken_pipes:
-                    pipe_to_repair = junction
-                    break
-            if not pipe_to_repair:
+
+            if len(self.model.infrastructure.broken_pipes) < 1:
                 print("no more pipes to repair")
+                break
+
             elif self.repair_type == 0:
-                agent_functions.repair_pipe(self, pipe_to_repair)
+                agent_functions.repair_pipe(self, self.model.infrastructure.broken_pipes[0]) # just removes the first entry
             elif self.repair_type == 1:
-                agent_functions.repair_pipe(self, pipe_to_repair)
+                # get the closest junction by distance that is not broken and repair that
+                for junction in self.junctions_by_distance:
+                    if junction in self.model.infrastructure.broken_pipes:
+                        pipe_to_repair = junction
+                        agent_functions.repair_pipe(self, pipe_to_repair)
+                        break
+
+
+
 
         self.repair_rest = self.repair_rest % 1
 

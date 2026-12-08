@@ -154,8 +154,8 @@ class Infrastructure:
         would reset the list of broken pipes later. The method raises an error
         if a repair schedule is active.
         """
-        if self.recovery_days is not None:
-            raise ValueError("repair_pipe needs recovery_days=None in the model")
+        # if self.recovery_days is not None:
+        #     raise ValueError("repair_pipe needs recovery_days=None in the model")
         if pipe_name not in self.broken_pipes:
             raise ValueError(f"Pipe {pipe_name} is not broken")
         self.broken_pipes.remove(pipe_name)

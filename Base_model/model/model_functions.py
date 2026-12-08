@@ -250,7 +250,6 @@ def create_plumbers(model, random_generator, n_plumbers, repair_type, repair_spe
     # # It uses the model's random-number generator, so the same seed breaks the same pipes.
     # broken_count = round(len(breakable_pipes) * broken_pipe_fraction)
     # return random_generator.sample(breakable_pipes, broken_count)
-    print("hello")
     pipe_name_list = model.infrastructure.water_network.pipe_name_list
     print(pipe_name_list)
     print(model.infrastructure.water_network.get_link(pipe_name_list[1]).start_node_name)

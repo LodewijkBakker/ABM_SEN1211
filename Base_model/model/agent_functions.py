@@ -127,4 +127,4 @@ def observe_city(municipality):
 
 
 def repair_pipe(plumber, pipe_id):
-    plumber.model.infastructure.repair_pipe(pipe_id)
+    plumber.model.infrastructure.repair_pipe(pipe_id)
