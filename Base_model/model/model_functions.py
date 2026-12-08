@@ -250,9 +250,11 @@ def create_plumbers(model, random_generator, n_plumbers, repair_type, repair_spe
     # # It uses the model's random-number generator, so the same seed breaks the same pipes.
     # broken_count = round(len(breakable_pipes) * broken_pipe_fraction)
     # return random_generator.sample(breakable_pipes, broken_count)
-
+    print("hello")
+    pipe_name_list = model.infrastructure.water_network.pipe_name_list
+    print(pipe_name_list)
+    print(model.infrastructure.water_network.get_link(pipe_name_list[1]).start_node_name)
     for i in range(0, n_plumbers):
-        junction = random_generator.choice(
-            model.infrastructure.water_network.junction_name_list)  # however there can be duplicates now
-        distances_by_junction = model.infrastructure.distances_to_junction_points(junction)
+        junction = random_generator.choice(model.infrastructure.water_network.junction_name_list)  # get random home node however there can be duplicates now
+        distances_by_junction = model.infrastructure.distances_to_pipe_points(junction)
         Plumber(model=model, home_junction=junction, repair_type=repair_type, repair_speed=repair_speed, distances_to_junctions=distances_by_junction)

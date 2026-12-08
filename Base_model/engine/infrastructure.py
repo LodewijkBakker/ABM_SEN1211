@@ -120,13 +120,17 @@ class Infrastructure:
             maximum_distance_m,
         )
 
-    def distances_to_junction_points(self, home_junction):
+    def distances_to_pipe_points(self, home_junction):
         """Return {home junction: {water point: distance in metres}} for points within reach."""
         # The model calls this method once during set-up and reuses the result.
-        return distances.distances_to_junction_points(
+        pipe_connections = {p: [self.water_network.get_link(p).start_node_name,
+                                self.water_network.get_link(p).end_node_name] for p in
+                            self.water_network.pipe_name_list}
+        return distances.distances_to_pipe_points(
             self.coordinates,
+            pipe_connections,
             home_junction,
-            self.water_network.junction_name_list,
+            self.water_network.pipe_name_list,
         )
 
     def advance_recovery(self, elapsed_days):

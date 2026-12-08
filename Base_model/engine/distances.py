@@ -46,21 +46,28 @@ def distances_to_water_points(coordinates, home_junctions, water_points, maximum
     return distances
 
 
-def distances_to_junction_points(coordinates, home_junction, junction_points): # for plumbers
+def distances_to_pipe_points(coordinates, pipe_connections, home_junction, pipe_names):  # for plumbers
     # print(coordinates)
     # print(home_junction)
-    # print(junction_points)
+    # print(pipe_points)
     distances = {}
 
     # NumPy calculates distances from all homes to one point at once.
     # Each row in home_positions stores one home's (east, north) coordinates.
     home_position = coordinates[home_junction]
     # print(home_position)
-    for point_name in junction_points:
-        differences = home_position - np.array(coordinates[point_name])
+    for pipe_name in pipe_names:
+        differences_1 = home_position - np.array(coordinates[pipe_connections[pipe_name][0]])
+        differences_2 = home_position - np.array(coordinates[pipe_connections[pipe_name][1]])
+        # difference is an X and Y
+        differences = (differences_1 + differences_2)/2
+        # print(differences_1)
+        # print(differences_2)
         # print(differences)
+        # print("diff end")
         point_distances_m = np.sqrt(np.sum(differences ** 2, axis=0))
-        distances[point_name] = point_distances_m
+
+        distances[pipe_name] = point_distances_m
 
 
     return distances

@@ -155,14 +155,15 @@ class Plumber(CellAgent):
         self.repair_rest += self.repair_speed
         for i in range(0, math.floor(self.repair_rest)):
             print("hi")
+            pipe_to_repair = False
             # get the closest junction by distance that is not broken and repair that
             for junction in self.junctions_by_distance:
                 if junction in self.model.infrastructure.broken_pipes:
                     pipe_to_repair = junction
                     break
-
-            print(self.model)
-            if self.repair_type == 0:
+            if not pipe_to_repair:
+                print("no more pipes to repair")
+            elif self.repair_type == 0:
                 agent_functions.repair_pipe(self, pipe_to_repair)
             elif self.repair_type == 1:
                 agent_functions.repair_pipe(self, pipe_to_repair)
